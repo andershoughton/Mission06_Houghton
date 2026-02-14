@@ -1,0 +1,19 @@
+@model Mission06_Houghton.Models.Movie
+
+@{
+    ViewData["Title"] = "Movie Added";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Success!</h1>
+    <br />
+    
+    <div class="alert alert-success">
+        <p><strong>@Model.Title</strong> has been added to the collection.</p>
+    </div>
+
+    <br />
+    
+    <a asp-controller="Home" asp-action="EnterMovie" class="btn btn-primary">Add Another Movie</a>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Return Home</a>
+</div>
