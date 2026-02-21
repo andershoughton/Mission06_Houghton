@@ -8,18 +8,30 @@
 
 <form asp-action="EnterMovie" method="post">
     <div class="form-group">
-        <label asp-for="Category">Category</label>
-        <input asp-for="Category" class="form-control" />
+        <label asp-for="CategoryId">Category</label>
+
+        <select asp-for="CategoryId" class="form-control">
+            <option value="">Select Category</option>
+
+            @foreach (var c in ViewBag.Categories)
+            {
+                <option value="@c.CategoryId">@c.CategoryName</option>
+            }
+        </select>
+
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="Title">Title</label>
+        <label asp-for="Title"></label>
         <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="Year">Year</label>
-        <input asp-for="Year" class="form-control" />
+        <label asp-for="Year"></label>
+        <input asp-for="Year" class="form-control" type="number" />
+        <span asp-validation-for="Year" class="text-danger"></span>
     </div>
 
     <div class="form-group">
@@ -45,7 +57,17 @@
             <option value="true">Yes</option>
         </select>
     </div>
-
+    
+    <div class="mb-3">
+        <label asp-for="CopiedToPlex" class="form-label"></label>
+        <select asp-for="CopiedToPlex" class="form-select">
+            <option value="">Select...</option>
+            <option value="true">Yes</option>
+            <option value="false">No</option>
+        </select>
+        <span asp-validation-for="CopiedToPlex" class="text-danger"></span>
+    </div>
+    
     <div class="form-group">
         <label asp-for="LentTo">Lent To</label>
         <input asp-for="LentTo" class="form-control" />
@@ -60,3 +82,7 @@
     <br />
     <button type="submit" class="btn btn-primary">Add Movie</button>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

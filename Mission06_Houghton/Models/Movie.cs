@@ -5,29 +5,30 @@ namespace Mission06_Houghton.Models
     public class Movie
     {
         [Key]
-        [Required]
         public int MovieId { get; set; }
 
-        [Required]
-        public string Category { get; set; }
+        public int CategoryId { get; set; }   // changed from string Category
 
         [Required]
-        public string Title { get; set; }
+        public required string Title { get; set; }
 
         [Required]
+        [Range(1888, 3000, ErrorMessage = "Year must be 1888 or later.")]
         public int Year { get; set; }
 
-        [Required]
-        public string Director { get; set; }
+        public string? Director { get; set; }
+
+        public string? Rating { get; set; }
 
         [Required]
-        public string Rating { get; set; } // G, PG, PG-13, R
-
         public bool Edited { get; set; }
 
-        public string? LentTo { get; set; } 
+        public string? LentTo { get; set; }
+
+        [Required]
+        public bool CopiedToPlex { get; set; }
 
         [MaxLength(25)]
-        public string? Notes { get; set; } 
+        public string? Notes { get; set; }
     }
 }

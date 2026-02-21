@@ -25,6 +25,7 @@ namespace Mission06_Houghton.Controllers
         [HttpGet]
         public IActionResult EnterMovie()
         {
+            ViewBag.Categories = _context.Categories.ToList();
             return View();
         }
 
@@ -38,6 +39,7 @@ namespace Mission06_Houghton.Controllers
                 return View("Confirmation", response); 
             }
 
+            ViewBag.Categories = _context.Categories.ToList(); // re-load for the dropdown
             return View(response);
         }
     }
